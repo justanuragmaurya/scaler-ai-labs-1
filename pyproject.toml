@@ -1,0 +1,25 @@
+[project]
+name = "assignment-scaler"
+version = "0.1.0"
+description = "PII redaction tool for the Scaler enterprise-data assignment"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "datasets>=5.0.1",
+    "en-core-web-lg @ https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl",
+    "fastapi>=0.141.1",
+    "python-docx>=1.2.0",
+    "python-multipart>=0.0.32",
+    "spacy>=3.8.15",
+    "uvicorn[standard]>=0.52.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
