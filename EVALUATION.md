@@ -1,6 +1,6 @@
 # Evaluation report
 
-The prospectus has no answer key, so I cannot score it with these numbers. I only
+The problem has no answer key, so I cannot score it with these numbers. I only
 count hits and spot-check (`output/mapping.json`).
 
 For scores I used a public test set: 1500 English rows from
