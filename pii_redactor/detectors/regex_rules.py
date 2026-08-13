@@ -22,9 +22,11 @@ _PHONE_RE = re.compile(
 )
 _SSN_RE = re.compile(r"\b(?!000|666|9\d{2})\d{3}[\s.\-](?!00)\d{2}[\s.\-](?!0000)\d{4}\b")
 _SSN_CONTEXT_RE = re.compile(
-    r"\b(?:ssn|social\s+security(?:\s+number)?|social\s+number)\b", re.IGNORECASE
+    r"\b(?:ssn|social\s+security(?:\s+number)?|social\s+number|social_number)\b",
+    re.IGNORECASE,
 )
 _SSN_NINE_RE = re.compile(r"\b\d{9}\b")
+_SSN_LOOSE_RE = re.compile(r"\b\d{3}[\s.\-]\d{2,3}[\s.\-]\d{3,4}\b|\b\d{8,11}\b")
 _CARD_RE = re.compile(r"(?<!\d)(?:\d[ \-]?){13,19}(?!\d)")
 _IPV4_RE = re.compile(
     r"\b(?:(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\b"
@@ -47,7 +49,7 @@ _WEBSITE_RE = re.compile(
     re.VERBOSE | re.IGNORECASE,
 )
 _DOB_CONTEXT_RE = re.compile(
-    r"\b(?:date\s+of\s+birth|d\.?o\.?b\.?|born(?:\s+on)?|birthday|birth\s+date)\b",
+    r"\b(?:date\s+of\s+birth|d\.?o\.?b\.?|born(?:\s+on)?|birthday|birth\s+date|birthdate|birth_date)\b",
     re.IGNORECASE,
 )
 _DATE_RE = re.compile(
@@ -113,10 +115,19 @@ def _emails(text: str) -> Iterator[PiiSpan]:
         yield _span(m, "email")
 
 
+_SOCIAL_NEAR_RE = re.compile(
+    r"\b(?:social(?:\s+security)?(?:\s+number)?|social_number|ssn)\b",
+    re.IGNORECASE,
+)
+
+
 def _phones(text: str) -> Iterator[PiiSpan]:
     for m in _PHONE_RE.finditer(text):
         digits = re.sub(r"\D", "", m.group(0))
         if len(digits) < 10 or (len(digits) == 10 and digits.startswith("20")):
+            continue
+        window = text[max(0, m.start() - 40) : m.start()]
+        if _SOCIAL_NEAR_RE.search(window):
             continue
         yield _span(m, "phone")
 
@@ -129,6 +140,9 @@ def _ssns(text: str) -> Iterator[PiiSpan]:
         return
     for m in _SSN_NINE_RE.finditer(text):
         if _near(m.start(), ctx, 48) or _near(m.end(), ctx, 48):
+            yield _span(m, "ssn")
+    for m in _SSN_LOOSE_RE.finditer(text):
+        if _near(m.start(), ctx, 64) or _near(m.end(), ctx, 64):
             yield _span(m, "ssn")
 
 

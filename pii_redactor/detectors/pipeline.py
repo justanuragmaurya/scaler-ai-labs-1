@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from pii_redactor.detectors.ner import detect_ner, detect_ner_many
+from pii_redactor.detectors.presidio import detect_presidio, detect_presidio_many
 from pii_redactor.detectors.regex_rules import detect_regex
 from pii_redactor.spans import merge_spans
 from pii_redactor.types import PiiSpan
@@ -9,7 +9,7 @@ from pii_redactor.types import PiiSpan
 def detect_text(text: str, use_ner: bool = True) -> list[PiiSpan]:
     spans = detect_regex(text)
     if use_ner:
-        spans.extend(detect_ner(text))
+        spans.extend(detect_presidio(text))
     return merge_spans(spans)
 
 
@@ -21,5 +21,5 @@ def detect_corpus(
     regex_spans = [detect_regex(t) for t in texts]
     if not use_ner:
         return [merge_spans(r) for r in regex_spans]
-    ner_spans = detect_ner_many(texts, shared_gazetteer=shared_gazetteer)
-    return [merge_spans(r + n) for r, n in zip(regex_spans, ner_spans)]
+    ml_spans = detect_presidio_many(texts)
+    return [merge_spans(r + n) for r, n in zip(regex_spans, ml_spans)]
