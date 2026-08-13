@@ -1,63 +1,99 @@
 # PII redaction tool
 
-Reads a Word file, finds personal data, and writes a redacted copy. Built for the Scaler assignment on `resources/Red Herring Prospectus.docx`.
+This script reads a Word file, finds personal data (names, emails, phones, and
+so on), and writes a new file where those values are fake. I built it for the
+Scaler assignment on `resources/Red Herring Prospectus.docx`.
 
-Live app: https://scalerai.anuragmaurya.com/
+Try it here: https://scalerai.anuragmaurya.com/
 
 ## Approach
 
-Regex for data with a clear shape: email, phone, SSN, card, IP, CIN, PAN, DIN, pin code, website. Cards need a Luhn check so share counts are not treated as cards.
+Two kinds of finding:
 
-Microsoft Presidio (spaCy `en_core_web_lg`) for names, companies, addresses, and dates. I first tried my own spaCy NER. Names were weak, so I switched. Presidio is allowed by the assignment.
+1. **Pattern matching** for things that look the same every time: email
+   (`a@b.com`), phone, US social security number, credit card, IP address,
+   Indian company/tax IDs (CIN, PAN, DIN), pin code, website. A credit card
+   also has to pass a checksum, so a big share-count number in the prospectus
+   is not treated as a card.
+2. **Microsoft Presidio** for names, companies, addresses, and dates. Presidio
+   is a library that finds people and places in English. Under it I use spaCy
+   (`en_core_web_lg`), which is a language model. The assignment says Presidio
+   is allowed.
 
-No LLM. Nothing is sent outside the machine.
+I first wrote my own name finder with spaCy. It missed a lot of names, so I
+switched to Presidio.
 
-To add a type: return a `PiiSpan`, register it in regex or the Presidio mapper, add a dummy in `CANONICAL`.
+I do not use ChatGPT or any other chat model. The file never leaves the
+machine (or the EC2 box, for the website).
+
+To add a new kind of personal data: write a finder that returns a span, plug it
+in, and add the fake replacement string.
 
 ## What I redact
 
-Required: names, emails, phones, companies, addresses, SSNs, credit cards, dates of birth, IPs.
+From the assignment: names, emails, phones, company names, addresses, social
+security numbers, credit cards, dates of birth, IP addresses.
 
-Also: CIN, PAN, DIN, Indian pin codes, company websites.
+Also, because this is an Indian IPO paper: CIN, PAN, DIN, 6-digit pin codes,
+company websites.
 
-Left alone: ticket numbers, order numbers, share counts. SEBI / BSE / NSE / RBI stay on an allowlist so they are not turned into fake companies.
+I leave ticket numbers, order numbers, and share counts as they are. I do not
+treat those as personal data.
+
+SEBI, BSE, NSE, RBI and similar public names are on a skip list, so they are
+not replaced with "Example Company".
 
 ## Fake values
 
-Same dummy for every hit of a type. `output/mapping.json` still lists each original.
+Every name becomes the same fake name, every email the same fake email, and so
+on. `output/mapping.json` still lists each original, so you can see what was
+caught.
 
 | Type | Becomes |
 |---|---|
-| name | John Doe (`JOHN DOE` if ALL CAPS) |
+| name | John Doe (`JOHN DOE` if the original was ALL CAPS) |
 | email | john.doe@example.com |
 | phone | +91 12345 67645 |
 | address | Imaginary Place, Street |
-| company | Example Company (keeps Limited / Pvt Ltd) |
+| company | Example Company (keeps Limited / Pvt Ltd if it was there) |
 
-Body, tables, headers, footers, and `mailto:` / `http` links are all rewritten.
+This covers body text, tables, headers, footers, and email/web links inside the
+Word file. If I skip the links, the real email can still hide in the file.
 
 ## Metrics
 
-The prospectus has no gold labels, so I score on 1500 English rows from HuggingFace `ai4privacy/pii-masking-300k` (plus 5 synthetic rows). Overlap match, company left out (that set almost never labels companies):
+The prospectus has no answer key, so I cannot give precision/recall on that
+file. I only count hits and read through some pages.
 
-| | |
-|---|---|
-| accuracy | 0.922 |
-| precision | 0.578 |
-| recall | 0.486 |
-| F1 | 0.528 |
+For numbers I used a public test set where someone else already marked the
+personal data. I compare my script to those marks. Full tables, with and
+without Presidio, plus what Gold / Pred / Precision / Recall mean:
+`EVALUATION.md`.
 
-Email / IP are strong (~0.97 F1). Address is weak. I skip bare city names so "Pune" in the prospectus is not wiped. Full tables (with and without Presidio): `EVALUATION.md`.
+Headline (with Presidio; company left out of the average because that test set
+almost never marks companies):
 
-Wrong hits I still see on the prospectus: `ASBA Forms`, `working days`, `Bonus Issue`, some `Kushal Motors`-style names.
+| | Meaning | Score |
+|---|---|---:|
+| accuracy | For each character: did I agree it is / is not personal data? Most characters are not, so this looks high. | 0.922 |
+| precision | Of the things I marked, how many were actually right? | 0.578 |
+| recall | Of the real personal data in the answer key, how much did I catch? | 0.486 |
+| F1 | Precision and recall mixed into one number. | 0.528 |
+
+Emails and IPs I almost always get right. Addresses I often miss, on purpose:
+if I tagged every city name, "Pune" in the prospectus would get wiped.
+
+Things I still wrongly redact in the prospectus: `ASBA Forms`, `working days`,
+`Bonus Issue`, and some trade names like `Kushal Motors` treated as a person.
 
 ## Deployment
 
-Upload UI on AWS EC2, Docker: https://scalerai.anuragmaurya.com/
+The upload page runs on an AWS EC2 machine, inside Docker:
+https://scalerai.anuragmaurya.com/
 
 ## Run locally
 
-Without Docker:
+Without Docker (needs `uv` and Python 3.12):
 
 ```bash
 uv sync
@@ -69,9 +105,10 @@ uv run python main.py eval --sample 1500 --out EVALUATION.md
 uv run python main.py serve   # http://127.0.0.1:8000
 ```
 
-`--no-ner` skips Presidio (regex only).
+`--no-ner` turns off Presidio and uses only the pattern matching. Faster, misses
+most names.
 
-With Docker (web UI only, needs ~2 GB RAM):
+With Docker (website only, give it about 2 GB of RAM):
 
 ```bash
 docker build -t pii-redactor .
