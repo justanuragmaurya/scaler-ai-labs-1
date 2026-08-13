@@ -1,24 +1,83 @@
 # PII redaction tool
 
-Reads a Word document, finds personally identifiable information, and writes a copy where each value is replaced with a shared placeholder (every name becomes John Doe, every email john.doe@example.com). Built for the Scaler enterprise-data assignment against `resources/Red Herring Prospectus.docx`.
+This script reads `resources/Red Herring Prospectus.docx`, finds personal data, and writes a redacted Word file. Each type of data is replaced with one fake value. All names become John Doe. All emails become john.doe@example.com. Phones become +91 12345 67645.
 
-## What it detects
+I wrote this for the Scaler enterprise-data assignment.
 
-Required: full names, emails, phones, company names, mailing addresses, SSNs, credit cards, dates of birth, IP addresses.
+## Approach
 
-Also treated as sensitive, because this is an Indian prospectus: CIN, PAN, DIN, 6-digit PIN codes, and company websites. Ticket/order numbers are left alone. SEBI, BSE, NSE, RBI and similar public references are allowlisted so they are not rewritten as fake companies.
+I used regex plus Microsoft Presidio. The PDF says regex, spaCy, or Presidio are all fine.
 
-## How it works
+Regex handles things with a clear shape: email, phone, SSN, credit card, IP, CIN, PAN, DIN, pin code, website. Credit cards must pass a Luhn check so big share counts in the prospectus are not treated as cards.
 
-Structured types (email, phone, SSN, card, IP, CIN/PAN/DIN, websites) go through regex. Cards must pass a Luhn check so share counts and rupee figures are not treated as PANs-of-a-different-kind. Dates become DOBs only when birth-related words sit nearby.
+Presidio (with spaCy `en_core_web_lg`) handles names, companies, addresses, and dates. I first tried my own spaCy NER. It missed a lot of names. Presidio was better on names, so I kept it.
 
-Names, companies and addresses go through spaCy `en_core_web_lg` NER. After the first pass, every 2+ token PERSON/ORG is searched again case-insensitively, which is what catches `KUSHAL SUBBAYYA HEGDE` once the title-case form has been seen.
+I do not send the document to any LLM or outside API. Everything runs locally.
 
-Every hit of a type is rewritten to the same placeholder: names → John Doe, emails → john.doe@example.com, phones → +91 12345 67645, addresses → Imaginary Place, Street. ALL-CAPS names become JOHN DOE. Company suffixes (Limited / Pvt Ltd) are kept. The mapping JSON still lists each original.
+## What I redact
 
-Docx rewriting walks body paragraphs, tables, headers and footers. Detection runs on concatenated run text; replacements are projected back onto `w:r` nodes, including runs nested in hyperlinks. `mailto:` and `http` relationship targets are rewritten too, otherwise the real email survives in the XML.
+The nine types from the assignment: names, emails, phones, company names, addresses, SSNs, credit cards, dates of birth, IP addresses.
 
-To add a PII type: write a detector that returns `PiiSpan` objects, register it in `detect_regex` or `detect_ner_many`, and add a key to `CANONICAL` in `ReplacementEngine`. Span merge already prefers regex over NER on overlap.
+I also redact CIN, PAN, DIN, Indian pin codes, and company websites. This is an Indian IPO paper, so those are personal / company identifiers too.
+
+Ticket numbers, order numbers, and share counts are left as they are. I did not treat them as PII.
+
+SEBI, BSE, NSE, RBI and similar public names are on an allowlist. They should not be turned into "Example Company".
+
+## Fake values
+
+Same dummy for every hit of a type:
+
+- name: John Doe (JOHN DOE if the original was ALL CAPS)
+- email: john.doe@example.com
+- phone: +91 12345 67645
+- address: Imaginary Place, Street
+- company: Example Company (keeps Limited / Pvt Ltd if it was there)
+
+`output/mapping.json` still lists every original string, so you can see what was caught.
+
+The Word rewrite covers body text, tables, headers and footers. `mailto:` and `http` links are updated too, otherwise the real email stays in the XML.
+
+## Evaluation
+
+The prospectus has no gold labels, so I cannot compute precision / recall on it. I only count hits and spot-check. That count is in `output/mapping.json`.
+
+For numbers I used 1500 English rows from HuggingFace `ai4privacy/pii-masking-300k`, plus 5 small synthetic rows for cards and US SSNs. Labels like username and password are ignored. I map the rest to the nine assignment types.
+
+I report overlap match (spans can touch, not must be exact), exact match, and character-level accuracy.
+
+Current code (Presidio) on that set, overlap, company left out because the dataset almost never labels companies:
+
+- accuracy: 0.922
+- precision: 0.578
+- recall: 0.486
+- F1: 0.528
+
+Email and IP are strong (F1 about 0.97). Names got better after Presidio (F1 0.41). Address is still weak (F1 0.17). The gold set splits one address into building / street / city / pin, so that score looks worse than it is.
+
+Full tables: `EVALUATION-presidio.md`. `EVALUATION.md` is the older spaCy-only run (F1 0.44).
+
+## Did I catch everything? (recall)
+
+No. Address recall on the public set is low. Many gold "addresses" are just a house number or a city name. I skip most of those on purpose so "Pune" in the prospectus is not wiped.
+
+SSNs in that dataset are often European IDs, not `xxx-xx-xxxx`. I only fire on SSN-like numbers when words like "social number" sit nearby. That keeps random 9-digit figures in the prospectus safe, and it misses some gold SSNs.
+
+## Did I redact extra stuff? (precision)
+
+On the prospectus I still see a few wrong hits: `ASBA Forms`, `working days`, `Bonus Issue`, and some trade names like `Kushal Motors` tagged as a person. Email, phone, CIN and website rows looked clean when I checked.
+
+Presidio also tags many dates as date of birth. That helps the eval set. It can over-redact normal dates in the prospectus.
+
+I did not redact ticket / order numbers.
+
+## How to add a new PII type
+
+1. Return `PiiSpan` objects from a regex function, or map a Presidio label in `pii_redactor/detectors/presidio.py`.
+2. Plug it into `detect_regex` or the Presidio mapper.
+3. Add the dummy string in `CANONICAL` inside `ReplacementEngine`.
+
+Overlap merge already prefers regex when two hits cover the same text.
 
 ## Run
 
@@ -28,28 +87,16 @@ uv run python main.py redact "resources/Red Herring Prospectus.docx" \
   -o "output/redacted-Red Herring Prospectus.docx" \
   --mapping output/mapping.json
 
-uv run python main.py eval --sample 1500 --out EVALUATION.md
+uv run python main.py eval --sample 1500 --out EVALUATION-presidio.md
 uv run python main.py serve   # http://127.0.0.1:8000
 ```
 
-`--no-ner` skips spaCy (faster, misses most names).
+`--no-ner` skips Presidio and runs regex only.
 
-## Tradeoffs I actually hit
+## Files
 
-- NER tags random noun phrases as ORG. I require a company suffix or a short Title-Case span without function words. Recall on odd trade names drops; precision on a legal document is otherwise unusable.
-- The ai4privacy gold set almost never labels companies, so ORG predictions look like false positives there. EVALUATION.md reports overall with and without company for that reason.
-- Gold SOCIALNUMBER values are often 9 bare digits or European IDs. I only fire on `xxx-xx-xxxx` (or 9 digits next to "social security"), which tanks SSN recall on that benchmark and is the right call on a prospectus full of numbers.
-- Address gold in the benchmark is fragmented (`163`, `Barry`, `CM21`). I skip single-token cities, so address recall on that set is low by design.
-- When a span crosses differently-styled runs, the fake text is written into the first run. Fine for redaction, ugly if someone was highlighting one letter.
-- Remaining false positives on the prospectus: `ASBA Forms`, `working days`, `Bonus Issue`, a couple of `Kushal Motors`-style trade names tagged as people. Email/phone/CIN/website rows were clean.
-
-## Deliverables
-
-| File | What |
-|---|---|
-| `pii_redactor/` | source |
-| `output/redacted-Red Herring Prospectus.docx` | redacted prospectus |
-| `output/mapping.json` | original → fake audit trail |
-| `EVALUATION.md` | accuracy / precision / recall |
-| `decisions.md` | why this design |
-| `app/` | optional upload UI |
+- `pii_redactor/` — source
+- `output/redacted-Red Herring Prospectus.docx` — redacted prospectus
+- `output/mapping.json` — original to fake list
+- `EVALUATION-presidio.md` — accuracy, precision, recall
+- `app/` — small upload page (optional)
