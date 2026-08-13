@@ -1,0 +1,2606 @@
+{
+  "counts": {
+    "company": 399,
+    "cin": 9,
+    "name": 459,
+    "address": 51,
+    "phone": 34,
+    "email": 52,
+    "website": 28,
+    "pincode": 6
+  },
+  "mapping": [
+    {
+      "original": "KSH INTERNATIONAL LIMITED",
+      "fake": "EXAMPLE COMPANY LIMITED",
+      "pii_type": "company",
+      "count": 6
+    },
+    {
+      "original": "U28129PN1979PLC141032",
+      "fake": "U12345MH2000PLC123456",
+      "pii_type": "cin",
+      "count": 3
+    },
+    {
+      "original": "UPI mandate",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 6
+    },
+    {
+      "original": "Bhandary Metal Extrusion Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 3
+    },
+    {
+      "original": "KSH International Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 3
+    },
+    {
+      "original": "Central Processing Centre",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Village Birdewadi",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 6
+    },
+    {
+      "original": "Taluka - Khed",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 4
+    },
+    {
+      "original": "Corporate Office",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 8
+    },
+    {
+      "original": "Tower 2",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 3
+    },
+    {
+      "original": "Montreal Business Centre",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 4
+    },
+    {
+      "original": "Off Pallod Farms",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 4
+    },
+    {
+      "original": "Sarthak Malvadkar",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 5
+    },
+    {
+      "original": "+ 91 20 4505 3237",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 1
+    },
+    {
+      "original": "cs.connect@kshinternational.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 2
+    },
+    {
+      "original": "www.kshinternational.com",
+      "fake": "www.example.com",
+      "pii_type": "website",
+      "count": 1
+    },
+    {
+      "original": "the “United States",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Financial Data",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "Indian accounting standard",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "international financial reporting standards",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "non-GAAP financial",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "EBITDA Margin",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "Adjusted EBITDA",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Advisory Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 6
+    },
+    {
+      "original": "CareEdge Research",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 6
+    },
+    {
+      "original": "https://kshinternational.com/investor-relations/industry-report/",
+      "fake": "https://www.example.com",
+      "pii_type": "website",
+      "count": 3
+    },
+    {
+      "original": "United States Dollars",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "www.fbil.org.in. and",
+      "fake": "www.example.com",
+      "pii_type": "website",
+      "count": 1
+    },
+    {
+      "original": "www.oanda.com/bvi-en/",
+      "fake": "www.example.com",
+      "pii_type": "website",
+      "count": 1
+    },
+    {
+      "original": "power sector",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 12
+    },
+    {
+      "original": "Kushal Subbayya Hegde",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 21
+    },
+    {
+      "original": "Pushpa Kushal Hegde",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 17
+    },
+    {
+      "original": "Rajesh Kushal Hegde",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 22
+    },
+    {
+      "original": "Rohit Kushal Hegde",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 20
+    },
+    {
+      "original": "Rakhi Girija Shetty",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 14
+    },
+    {
+      "original": "Dhaulagiri Family Trust",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 11
+    },
+    {
+      "original": "Everest Family Trust",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 10
+    },
+    {
+      "original": "Makalu Family Trust",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 11
+    },
+    {
+      "original": "Broad Family Trust",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 10
+    },
+    {
+      "original": "Annapurna Family Trust",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 11
+    },
+    {
+      "original": "Kanchenjunga Family Trust",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 11
+    },
+    {
+      "original": "Waterloo Industrial Park VI Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 7
+    },
+    {
+      "original": "Bonus Issue",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 6
+    },
+    {
+      "original": "Sandesh Bhagwat",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "Amod Joshi",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "Ganesh Prasad",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "Related Party Transaction",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Pandit LLP",
+      "fake": "Example Company LLP",
+      "pii_type": "company",
+      "count": 6
+    },
+    {
+      "original": "Al-Ahleia Switchgear Co.",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Bharat Bijlee Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Industrial Solutions Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Switchgear Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Georgia Transformer Corporation",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Nidec Industrial Automation India Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Transformers & Rectifiers",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "India) Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "Virginia Transformer Corporation",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Ahlstrom Sweden AB",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Cindus Corporation",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Elantas Beck India Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Hindalco Industries Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Polycom Associates",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Savli Copper Products Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Union Copper Rod LLC",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Vedanta Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "London Metal Exchange",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "air conditioning",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "Ahilyanagar",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 4
+    },
+    {
+      "original": "empaneled PICC",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Business - Quality Control, Services",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Maharashtra Sales Tax Department",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Development Authority",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "MCA Portal",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Co LLP",
+      "fake": "Example Company LLP",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Karunakar N. Bhandary",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Narayna B. Shetty",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Jayaram N. Shetty",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "MoA",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Independent Chartered",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 5
+    },
+    {
+      "original": "working days",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 13
+    },
+    {
+      "original": "Plot No. F-223",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Supa Parner Industrial Park",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Mauje Palve Khurd",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Taluka Parner",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Supa Ahilyanagar",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "provident fund",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "state insurance",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 4
+    },
+    {
+      "original": "labour welfare fund",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Care Ratings Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 3
+    },
+    {
+      "original": "Individual Promoters",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "Individual Promoters Kushal Subbayya Hegde",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Dinesh Hirachand Munot",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "Ajay Shriram Patil",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "Waterloo Motors Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "KSH Project Management Services Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 3
+    },
+    {
+      "original": "KSH Infra Park VI Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "KSH Distriparks Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "KSH Integrated Logistics Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "Kushal Motors",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "Electricals Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "Waterloo Industrial Park I Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "Waterloo Industrial Park II Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "Waterloo Industrial Park III Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "Waterloo Industrial Park IV Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "Waterloo Industrial Park V Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "Waterloo Industrial Park VIII Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "Waterloo Industrial Park IX Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "Waterloo Industrial Park IX B Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "Waterloo Industrial Park IX A Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "KSH Infra Park IV Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "Marine Insurance",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Cloud Services Vendor",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "monitoring agency",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 9
+    },
+    {
+      "original": "Pushpa Hegde",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "IPO Committee",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 4
+    },
+    {
+      "original": "Non-Institutional Portion",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 13
+    },
+    {
+      "original": "Life Insurance Companies",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 13
+    },
+    {
+      "original": "Company KSH International Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "Village Birdewadi Chakan",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Montreal Business Centre Off Pallod Farms",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "PCNTDA Green Building Block",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Near Akurdi Railway Station Akurdi",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Taluka Khed  District Pune",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "+ 91 20 45053237",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 2
+    },
+    {
+      "original": "Sarthak.malvadkar@kshinterantional.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 1
+    },
+    {
+      "original": "Allotted Equity Shares",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "First Bidder",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "DP ID",
+      "fake": "EXAMPLE COMPANY",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Client ID",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "UPI ID",
+      "fake": "EXAMPLE COMPANY",
+      "pii_type": "company",
+      "count": 3
+    },
+    {
+      "original": "Registered Brokers",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 11
+    },
+    {
+      "original": "Nuvama Wealth Management Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 7
+    },
+    {
+      "original": "Bandra Kurla Complex",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 4
+    },
+    {
+      "original": "Bandra East",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 3
+    },
+    {
+      "original": "+91 22 40094400",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 2
+    },
+    {
+      "original": "ksh.ipo@nuvama.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 4
+    },
+    {
+      "original": "www.nuvama.com",
+      "fake": "www.example.com",
+      "pii_type": "website",
+      "count": 3
+    },
+    {
+      "original": "customerservice.mb@nuvama.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 2
+    },
+    {
+      "original": "Lokesh Shah/ Soumavo Sarkar",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "ICICI Securities Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 7
+    },
+    {
+      "original": "ICICI Venture House",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "+91 22 6807 7100",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 4
+    },
+    {
+      "original": "ksh@icicisecurities.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 4
+    },
+    {
+      "original": "www.icicisecurities.com",
+      "fake": "www.example.com",
+      "pii_type": "website",
+      "count": 3
+    },
+    {
+      "original": "customercare@icicisecurities.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 3
+    },
+    {
+      "original": "Kishan Rastogi",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "Abhijit Diwan",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "+ 91 22 4009 4400",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 1
+    },
+    {
+      "original": "prakash.boricha@nuvama.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 1
+    },
+    {
+      "original": "sheetal.parab@nuvama.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 1
+    },
+    {
+      "original": "Prakash Boricha",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Tower 2A",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Lower Parel",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "ipo@trilegal.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 1
+    },
+    {
+      "original": "+91 22 4079 1000",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 1
+    },
+    {
+      "original": "MUFG Intime India Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 5
+    },
+    {
+      "original": "Formerly Link Intime India Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 5
+    },
+    {
+      "original": "400083",
+      "fake": "110001",
+      "pii_type": "pincode",
+      "count": 2
+    },
+    {
+      "original": "India Telephone",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "+91 81081 14949",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 3
+    },
+    {
+      "original": "kshinternational.ipo@in.mpms.mufg.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 5
+    },
+    {
+      "original": "www.in.mpms.mufg.com",
+      "fake": "www.example.com",
+      "pii_type": "website",
+      "count": 2
+    },
+    {
+      "original": "Shanti Gopalkrishnan",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "U67190MH1999PTC118368",
+      "fake": "U12345MH2000PLC123456",
+      "pii_type": "cin",
+      "count": 1
+    },
+    {
+      "original": "Offer Escrow Collection Bank HDFC Bank Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "HDFC Bank Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 9
+    },
+    {
+      "original": "FIG-OPS Department",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "Kanjurmarg Railway Station",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 3
+    },
+    {
+      "original": "+91 22 30752929",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 3
+    },
+    {
+      "original": "+91 22 30752928",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 3
+    },
+    {
+      "original": "+91 22 30752914",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 3
+    },
+    {
+      "original": "siddharth.jadhav@hdfcbank.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 3
+    },
+    {
+      "original": "sachin.gawade@hdfcbank.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 3
+    },
+    {
+      "original": "eric.bacha@hdfcbank.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 3
+    },
+    {
+      "original": "tushar.gavankar@hdfcbank.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 3
+    },
+    {
+      "original": "pravin.teli2@hdfcbank.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 3
+    },
+    {
+      "original": "www.hdfcbank.com",
+      "fake": "www.example.com",
+      "pii_type": "website",
+      "count": 4
+    },
+    {
+      "original": "Eric Bacha/",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "Pravin Teli/",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "Siddharth Jadhav/ Tushar Gavankar",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "L65920MH1994PLC080618",
+      "fake": "U12345MH2000PLC123456",
+      "pii_type": "cin",
+      "count": 3
+    },
+    {
+      "original": "ICICI Bank Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 5
+    },
+    {
+      "original": "Capital Market Division",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "400020",
+      "fake": "110001",
+      "pii_type": "pincode",
+      "count": 2
+    },
+    {
+      "original": "Ipocmg@icicibank.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 2
+    },
+    {
+      "original": "www.icicibank.com",
+      "fake": "www.example.com",
+      "pii_type": "website",
+      "count": 3
+    },
+    {
+      "original": "Varun Badai",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "L65190GJ1994PLC021012",
+      "fake": "U12345MH2000PLC123456",
+      "pii_type": "cin",
+      "count": 2
+    },
+    {
+      "original": "Sponsor Banks",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 8
+    },
+    {
+      "original": "Self-Certified Syndicate Banks",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "SCSB Branches",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "Syndicate/Sub Syndicate",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Application\tForms",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "SEBI ICDR Master Circular",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 8
+    },
+    {
+      "original": "the Specified Locations",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Specified Locations",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "ASBA Forms",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 16
+    },
+    {
+      "original": "Broker Centres",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 6
+    },
+    {
+      "original": "Share Transfer Agents",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 4
+    },
+    {
+      "original": "the Designated RTA Locations",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Designated CDP Locations",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 5
+    },
+    {
+      "original": "Kirtane & Pandit",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "Lalit Muljibhai Sarvaiya",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "Co. LLP",
+      "fake": "Example Company LLP",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Gopal House",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "Plot A1 Opp Harshal Hall Kothrud",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "parag.pansare@kirtanepandit.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 2
+    },
+    {
+      "original": "+ 91 (20) 6729 5100",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 1
+    },
+    {
+      "original": "Citibank N.A.",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Tower North Main Road",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Koregaon Park",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "+91 20 6606 4494",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 1
+    },
+    {
+      "original": "http://commercialbanking.citibank.com",
+      "fake": "http://www.example.com",
+      "pii_type": "website",
+      "count": 1
+    },
+    {
+      "original": "hitesh.ramani@citi.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 1
+    },
+    {
+      "original": "Export-Import Bank of India",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "+91 20 2640 3100",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 1
+    },
+    {
+      "original": "Chitra Raste",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "www.eximbankindia.in/",
+      "fake": "www.example.com",
+      "pii_type": "website",
+      "count": 1
+    },
+    {
+      "original": "pro@eximbankindia.in",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 1
+    },
+    {
+      "original": "IndusInd Bank Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "2401 Gen Thimmayya Road",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "+91-20-26234000",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 1
+    },
+    {
+      "original": "www.indusind.com/",
+      "fake": "www.example.com",
+      "pii_type": "website",
+      "count": 1
+    },
+    {
+      "original": "sharmila.joshi@indusind.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 1
+    },
+    {
+      "original": "ICICI Bank",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Satguru House",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Tanishq Showroom",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "+ 91 8879770456",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 1
+    },
+    {
+      "original": "Cherag Gyara",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "cherag.gyara@icicibank.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 1
+    },
+    {
+      "original": "+91 20 6769 4648",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 1
+    },
+    {
+      "original": "manisha.shukla@hdfcbank.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 1
+    },
+    {
+      "original": "State Bank of India",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Industrial Finance Branch",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Tara Chambers",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "+91 20 2561 8211",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 1
+    },
+    {
+      "original": "www.sbi.co.in",
+      "fake": "www.example.com",
+      "pii_type": "website",
+      "count": 1
+    },
+    {
+      "original": "rm6.ifbpune@sbi.co.in",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 1
+    },
+    {
+      "original": "The Federal Bank Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Kubera Chambers Opp",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Sancheti Hospital Shivajinagar",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "+ 91 91586 40360",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 1
+    },
+    {
+      "original": "Ashish Mathew Pulloor",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "www.federalbank.co.in",
+      "fake": "www.example.com",
+      "pii_type": "website",
+      "count": 1
+    },
+    {
+      "original": "ashishmp@federalbank.co.in",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 1
+    },
+    {
+      "original": "Bajaj Finance Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Mumbai Maharashtra India",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "+91 20 7157 6403",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 1
+    },
+    {
+      "original": "Anand Soni",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "www.bajajfinance.com",
+      "fake": "www.example.com",
+      "pii_type": "website",
+      "count": 1
+    },
+    {
+      "original": "anand.soni@bajajfinserv.in",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 1
+    },
+    {
+      "original": "Green Shoe Option",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "Corporation Finance Department Division of Issues",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Listing SEBI Bhavan",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Plot No. C4 A",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Financial Express",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 5
+    },
+    {
+      "original": "national daily newspaper",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 9
+    },
+    {
+      "original": "Pune edition",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 5
+    },
+    {
+      "original": "Bid/ Offer Period",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 3
+    },
+    {
+      "original": "Village Birdewadi Chakan Taluka - Khed Pune",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Baner Pune",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "045",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Sarthak Malvadkar Company",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "www.kshinternational. com",
+      "fake": "www.example.com",
+      "pii_type": "website",
+      "count": 1
+    },
+    {
+      "original": "+91 22 4009 4400",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 1
+    },
+    {
+      "original": "Kishan Rastogi/ Abhijit Diwan",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "FAMILY TRUST",
+      "fake": "EXAMPLE COMPANY",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "Working Day",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 7
+    },
+    {
+      "original": "Application Supported",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "G Block",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "400051",
+      "fake": "110001",
+      "pii_type": "pincode",
+      "count": 1
+    },
+    {
+      "original": "400025",
+      "fake": "110001",
+      "pii_type": "pincode",
+      "count": 1
+    },
+    {
+      "original": "Auditors/ Statutory Auditors",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "201  Tower 2",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Rajesh Branch",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "Sangeeta Branch",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "Rakhi Branch",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "Rohit Branch",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "Waterloo Industrial Park IX",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Independent Director(s",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "Industry Data Provider/ CareEdge Research",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "KMP/ Key Managerial Personnel",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Sangeeta Ramprasad Rai",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Plot No. J-25",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Village Padghe  Taluka Panvel",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Plot No. 5",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Chakan Industrial Area, Phase II",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Village Khalumbre  Taluka Khed",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Allot/ Allotment/ Allotted",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "the Escrow Collection Bank",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "the Refund Bank",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "the Public Offer Account Bank",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "Designated RTA Locations",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 4
+    },
+    {
+      "original": "Schedule XIII",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "UPI Circulars",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 8
+    },
+    {
+      "original": "Bid Amounts",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "CIR/CFD",
+      "fake": "EXAMPLE COMPANY",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Retail Individual Investors Bidding",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "NEFT/RTGS/NACH",
+      "fake": "EXAMPLE COMPANY",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Escrow Collection Bank",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Non-Institutional Investors/",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Development Authority Act",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Red Herring Prospectus/",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Unified Payments Interface",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "UPI Bidder(s",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "SEBI/HO/DEPA-II",
+      "fake": "EXAMPLE COMPANY",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "UPI PIN",
+      "fake": "EXAMPLE COMPANY",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Alternate Investment Fund",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Central Depository Services",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Service Tax Appellate Tribunal",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "DP/ Depository Participant",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "GoI / Central Government",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Companies (Indian Accounting Standards) Rules",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "Mn/ mn",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "National Automated Clearing House",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "National Payments Corporation",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "NRO Account",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "National Securities Depository Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "P/E Ratio",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Profit after tax",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 4
+    },
+    {
+      "original": "Regulation S",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "SEBI RTA",
+      "fake": "JOHN DOE",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "SEBI/HO/MIRSD/",
+      "fake": "EXAMPLE COMPANY",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "SEBI SBEB & SE",
+      "fake": "JOHN DOE",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Venture Capital Fund",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "United States Securities Act",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "United States/ U.S.",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Advanced Chemistry Cell",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Battery Energy Storage System",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Brushless Direct Current",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Central Electricity Authority",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Central Electricity Regulatory Commission",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Continuous Transposed Conductors",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Deen Dayal",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Development Finance Institution",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Duty-Free Import Authorisation",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Diesel Generators",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Education Management Information System",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Export Promotion Capital Goods",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Internal Combustion Engine",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "International Energy Agency",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "International Electrotechnical Commission",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Industrial Production",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "International Monetary Fund",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Integrated Power Development Scheme",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Inter-State Transmission System",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Kilovolt",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Mega Volt-Amperes",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "National Electric Mobility Mission Plan",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "National Infrastructure Pipeline",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "National Monetization Pipeline",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Pradhan Mantri Awas Yojana",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Pradhan Mantri Kisan",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Urja Suraksha",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Precision Wires India Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Quick Service Restaurants",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Renewable Energy Resources",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Solar Energy Corporation",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Net Working Capital Days",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "PAT Margin",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Total\tEquity",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "C.  Operational",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Maithili Rajesh Hegde",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "Katyayani Balasubramanian",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "Kushal Hegde",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 9
+    },
+    {
+      "original": "Rajesh Hegde",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 4
+    },
+    {
+      "original": "Malabar India Fund Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Rupal K. Sancheti",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Salil Ajay Bhargava",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Jabeen Ajay Menon",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Ajay Menon",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Kushal Electricals",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Waterloo Motors",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Parijat Foundation",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Infra Park 4 Private",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Kushal Subbayya Hegde*^&",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Pushpa Kushal Hegde*^&",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Rajesh Kushal Hegde*^&",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Rohit Kushal Hegde*^&",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Rakhi Girija Shetty&",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Rakhi Girija Shetty^&",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Dhaulagiri Family Trust&",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Everest Family Trust&",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Makalu Family Trust&",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Broad Family Trust&",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Annapurna Family Trust&",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Kanchenjunga Family Trust &",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Maithili Rajesh Hegde&",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Katyayani Balasubramanian&",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Katyayani Balasubramanian ^&",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "S. N",
+      "fake": "EXAMPLE COMPANY",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "DM Shetty",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Gopal BO",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Karunakar Bhandary",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "SA Shetty",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Jayaram Shetty",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Karunakar Hegde",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "Karunakar Hegde HUF",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "Narayana B. Shetty",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Shubhkamal Leasing",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "Investment Private Limited",
+      "fake": "Example Company Private Limited",
+      "pii_type": "company",
+      "count": 2
+    },
+    {
+      "original": "Rohit Hegde",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 4
+    },
+    {
+      "original": "Vijay Hegde",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "Taloja Unit",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 4
+    },
+    {
+      "original": "Specialised Magnet Winding Wire",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 4
+    },
+    {
+      "original": "Chakan Unit",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 8
+    },
+    {
+      "original": "Standard Magnet Winding Wire",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 4
+    },
+    {
+      "original": "Labour Welfare",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Facilities/ Instrument",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Long Term Bank Facilities",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 3
+    },
+    {
+      "original": "Deccan Gymkhana Society",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 2
+    },
+    {
+      "original": "3 Prabhat Road",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 2
+    },
+    {
+      "original": "Deccan Gymkhana",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 3
+    },
+    {
+      "original": "Buena Monte",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Pushpakamal Apartment",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Pratik Bunglow",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Senapati Bapat Road",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Sahara Hotel",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Model Colony",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Gopalkrupa Apartment",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Ram Kumar Tiwari",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Madhya Pradesh",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "Indu Jacob",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Abhimanshree Society",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "Retail Marketing",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    },
+    {
+      "original": "HDFC Limited",
+      "fake": "Example Company Limited",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "+ 91 20 6729 5100",
+      "fake": "+91 12345 67645",
+      "pii_type": "phone",
+      "count": 1
+    },
+    {
+      "original": "Hingne Tare & Associates Flat No.",
+      "fake": "Example Company",
+      "pii_type": "company",
+      "count": 1
+    },
+    {
+      "original": "Sai Complex Shaniwar Peth",
+      "fake": "Imaginary Place, Street",
+      "pii_type": "address",
+      "count": 1
+    },
+    {
+      "original": "hingnetare@gmail.com",
+      "fake": "john.doe@example.com",
+      "pii_type": "email",
+      "count": 1
+    },
+    {
+      "original": "Syndicate SCSB BranchesSyndicate SCSB",
+      "fake": "John Doe",
+      "pii_type": "name",
+      "count": 1
+    }
+  ]
+}
