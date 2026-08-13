@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PII redactor</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --ink: #1c1916;
+      --muted: #6b645c;
+      --card: #fffcf7;
+      --line: #ddd6cb;
+      --accent: #1f4d3a;
+      --accent-2: #c45c26;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 16px/1.5 "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+    h1 { font-size: 2rem; font-weight: 600; margin: 0 0 8px; }
+    .lede { color: var(--muted); margin: 0 0 28px; }
+    #drop {
+      border: 1.5px dashed var(--line);
+      background: var(--card);
+      border-radius: 10px;
+      padding: 36px 20px;
+      text-align: center;
+      cursor: pointer;
+    }
+    #drop.drag { border-color: var(--accent); background: #f3eee4; }
+    #drop strong { color: var(--accent); }
+    input[type=file] { display: none; }
+    button {
+      font: inherit;
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 6px;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.5; cursor: default; }
+    .status { margin: 16px 0; color: var(--muted); min-height: 1.5em; }
+    .status.err { color: #9b1c1c; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      margin-top: 12px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+    }
+    th { font-family: inherit; font-size: 14px; color: var(--muted); font-weight: 600; }
+    .counts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }
+    .counts span {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 13px;
+    }
+    .orig { text-decoration: line-through; color: var(--muted); }
+    .fake { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>PII redactor</h1>
+    <p class="lede">Drop a .docx or .txt file. Names, emails, phones, companies, addresses, SSNs, cards, dates of birth and IPs are replaced with consistent fake values.</p>
+
+    <div id="drop">
+      <p>Drop a file here, or <strong>browse</strong></p>
+      <p style="color:var(--muted);font-size:14px">Max 25 MB. Processing a long prospectus can take a few minutes.</p>
+    </div>
+    <input id="file" type="file" accept=".docx,.txt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" />
+
+    <p class="status" id="status"></p>
+    <p><button id="download" hidden>Download redacted file</button></p>
+    <div class="counts" id="counts"></div>
+    <div id="table"></div>
+  </main>
+  <script>
+    const drop = document.getElementById("drop");
+    const fileInput = document.getElementById("file");
+    const status = document.getElementById("status");
+    const downloadBtn = document.getElementById("download");
+    const countsEl = document.getElementById("counts");
+    const tableEl = document.getElementById("table");
+    let blobUrl = null;
+
+    drop.addEventListener("click", () => fileInput.click());
+    drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("drag"); });
+    drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
+    drop.addEventListener("drop", (e) => {
+      e.preventDefault();
+      drop.classList.remove("drag");
+      if (e.dataTransfer.files[0]) handle(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files[0]) handle(fileInput.files[0]);
+    });
+
+    async function handle(file) {
+      status.className = "status";
+      status.textContent = "Working… " + file.name;
+      downloadBtn.hidden = true;
+      countsEl.innerHTML = "";
+      tableEl.innerHTML = "";
+      const body = new FormData();
+      body.append("file", file, file.name);
+      let res, data;
+      try {
+        res = await fetch("/redact", { method: "POST", body });
+        data = await res.json();
+      } catch (err) {
+        status.className = "status err";
+        status.textContent = "Request failed: " + err;
+        return;
+      }
+      if (!res.ok) {
+        status.className = "status err";
+        status.textContent = data.detail || ("HTTP " + res.status);
+        return;
+      }
+      const bytes = Uint8Array.from(atob(data.file_b64), c => c.charCodeAt(0));
+      if (blobUrl) URL.revokeObjectURL(blobUrl);
+      blobUrl = URL.createObjectURL(new Blob([bytes]));
+      downloadBtn.hidden = false;
+      downloadBtn.onclick = () => {
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = data.filename;
+        a.click();
+      };
+      const total = Object.values(data.counts || {}).reduce((a, b) => a + b, 0);
+      status.textContent = total + " spans replaced in " + file.name;
+      countsEl.innerHTML = Object.entries(data.counts || {})
+        .sort((a, b) => b[1] - a[1])
+        .map(([k, v]) => `<span>${k}: ${v}</span>`)
+        .join("");
+      const rows = (data.mapping || [])
+        .sort((a, b) => a.pii_type.localeCompare(b.pii_type) || b.count - a.count);
+      tableEl.innerHTML = `
+        <table>
+          <thead><tr><th>Type</th><th>Original</th><th>Replacement</th><th>n</th></tr></thead>
+          <tbody>
+            ${rows.map(r => `<tr>
+              <td>${esc(r.pii_type)}</td>
+              <td class="orig">${esc(r.original)}</td>
+              <td class="fake">${esc(r.fake)}</td>
+              <td>${r.count}</td>
+            </tr>`).join("")}
+          </tbody>
+        </table>`;
+    }
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+  </script>
+</body>
+</html>
