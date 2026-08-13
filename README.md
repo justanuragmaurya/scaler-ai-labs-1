@@ -2,11 +2,9 @@
 
 This script reads `resources/Red Herring Prospectus.docx`, finds personal data, and writes a redacted Word file. Each type of data is replaced with one fake value. All names become John Doe. All emails become john.doe@example.com. Phones become +91 12345 67645.
 
-I wrote this for the Scaler enterprise-data assignment.
-
 ## Approach
 
-I used regex plus Microsoft Presidio. The PDF says regex, spaCy, or Presidio are all fine.
+I used regex plus Microsoft Presidio.
 
 Regex handles things with a clear shape: email, phone, SSN, credit card, IP, CIN, PAN, DIN, pin code, website. Credit cards must pass a Luhn check so big share counts in the prospectus are not treated as cards.
 
@@ -53,8 +51,6 @@ Current code (Presidio) on that set, overlap, company left out because the datas
 - recall: 0.486
 - F1: 0.528
 
-Email and IP are strong (F1 about 0.97). Names got better after Presidio (F1 0.41). Address is still weak (F1 0.17). The gold set splits one address into building / street / city / pin, so that score looks worse than it is.
-
 Full tables: `EVALUATION-presidio.md`. `EVALUATION.md` is the older spaCy-only run (F1 0.44).
 
 ## Did I catch everything? (recall)
@@ -92,6 +88,25 @@ uv run python main.py serve   # http://127.0.0.1:8000
 ```
 
 `--no-ner` skips Presidio and runs regex only.
+
+## Docker (web UI)
+
+The upload page is live on an AWS EC2 instance, running this Docker image:
+
+http://15.206.149.158:8000/
+
+I have not pointed a domain at it yet. Namecheap (the DNS I use) has been down for about 8 hours.
+
+To run it yourself:
+
+```bash
+docker build -t pii-redactor .
+docker run --rm -p 8000:8000 pii-redactor
+```
+
+Or `docker compose up --build`. Then open http://localhost:8000
+
+The image is only the upload app. It skips HuggingFace / eval libraries. It still needs spaCy `en_core_web_lg`, so the image is a few hundred MB and wants about 2 GB RAM. First start loads Presidio once, then uploads reuse it.
 
 ## Files
 

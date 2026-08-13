@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 import tempfile
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
@@ -11,7 +12,17 @@ from fastapi.staticfiles import StaticFiles
 from pii_redactor.engine import redact_document
 
 STATIC = Path(__file__).resolve().parent / "static"
-app = FastAPI(title="PII Redaction Tool")
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    from pii_redactor.detectors.presidio import get_analyzer
+
+    get_analyzer()
+    yield
+
+
+app = FastAPI(title="PII Redaction Tool", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
