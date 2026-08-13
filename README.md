@@ -47,7 +47,7 @@ The prospectus has no gold labels, so I score on 1500 English rows from HuggingF
 | recall | 0.486 |
 | F1 | 0.528 |
 
-Email / IP are strong (~0.97 F1). Address is weak. I skip bare city names so "Pune" in the prospectus is not wiped. Full tables: `EVALUATION-presidio.md`.
+Email / IP are strong (~0.97 F1). Address is weak. I skip bare city names so "Pune" in the prospectus is not wiped. Full tables (with and without Presidio): `EVALUATION.md`.
 
 Wrong hits I still see on the prospectus: `ASBA Forms`, `working days`, `Bonus Issue`, some `Kushal Motors`-style names.
 
@@ -65,7 +65,7 @@ uv run python main.py redact "resources/Red Herring Prospectus.docx" \
   -o "output/redacted-Red Herring Prospectus.docx" \
   --mapping output/mapping.json
 
-uv run python main.py eval --sample 1500 --out EVALUATION-presidio.md
+uv run python main.py eval --sample 1500 --out EVALUATION.md
 uv run python main.py serve   # http://127.0.0.1:8000
 ```
 
